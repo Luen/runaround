@@ -1,4 +1,4 @@
-import { fail, redirect } from '@sveltejs/kit';
+import { error, fail, redirect } from '@sveltejs/kit';
 import { z } from 'zod';
 import { db } from '#lib/server/db/index.js';
 import { races } from '#lib/server/db/schema.js';
@@ -40,7 +40,8 @@ function intField(value: string | undefined, fallback: number | null): number | 
 	return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ locals }) => {
+	if (!locals.user?.isAdmin) error(403, 'Admins only');
 	const all = await db.select().from(races).orderBy(desc(races.startsAt));
 	return {
 		// Show status from the clock (#221); editability is judged on the stored race.
@@ -50,7 +51,8 @@ export const load: PageServerLoad = async () => {
 };
 
 export const actions: Actions = {
-	create: async ({ request }) => {
+	create: async ({ request, locals }) => {
+		if (!locals.user?.isAdmin) error(403, 'Admins only');
 		const form = await request.formData();
 		const parsed = raceSchema.safeParse(Object.fromEntries(form));
 		if (!parsed.success) return fail(400, { message: 'Check the race details' });
