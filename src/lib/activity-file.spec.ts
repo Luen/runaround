@@ -54,6 +54,14 @@ describe('parseGpxActivity', () => {
 		expect(a.timed[0].t).toBe(0);
 		expect(a.timed[0].point.lat).toBeCloseTo(-19.3);
 	});
+
+	it('falls back to metadata name when trk has no name', () => {
+		const pts = run
+			.map((p) => `<trkpt lat="${p.lat}" lon="${p.lon}"><time>${p.time}</time></trkpt>`)
+			.join('');
+		const xml = `<?xml version="1.0"?><gpx><metadata><name>Meta Run</name></metadata><trk><trkseg>${pts}</trkseg></trk></gpx>`;
+		expect(parseGpxActivity(xml, now).name).toBe('Meta Run');
+	});
 });
 
 describe('parseFitActivity', () => {
@@ -100,6 +108,27 @@ describe('parseGpxActivity performance', () => {
 		const xml = '<gpx>' + '<trkpt lat="1" lon="1"/>'.repeat(150_000) + '</gpx>';
 		const t = Date.now();
 		expect(() => parseGpxActivity(xml)).toThrow();
+		expect(Date.now() - t).toBeLessThan(2000);
+	});
+
+	it('stays linear on repeated trk, metadata, and unclosed name tags', () => {
+		const pts = run
+			.map((p) => `<trkpt lat="${p.lat}" lon="${p.lon}"><time>${p.time}</time></trkpt>`)
+			.join('');
+
+		const manyTrk = '<gpx>' + '<trk>'.repeat(200_000) + pts + '</gpx>';
+		let t = Date.now();
+		expect(parseGpxActivity(manyTrk, now).name).toBe('Uploaded run');
+		expect(Date.now() - t).toBeLessThan(2000);
+
+		const manyMeta = '<gpx>' + '<metadata>'.repeat(200_000) + pts + '</gpx>';
+		t = Date.now();
+		expect(parseGpxActivity(manyMeta, now).name).toBe('Uploaded run');
+		expect(Date.now() - t).toBeLessThan(2000);
+
+		const unclosedNames = '<gpx><trk>' + '<name>a<'.repeat(100_000) + '</name>' + pts + '</gpx>';
+		t = Date.now();
+		expect(parseGpxActivity(unclosedNames, now).name).toBe('Uploaded run');
 		expect(Date.now() - t).toBeLessThan(2000);
 	});
 });

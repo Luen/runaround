@@ -1,6 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { building } from '$app/env';
+import { isAdminRequestPath } from '#lib/server/admin-gate.js';
 import { auth } from '#lib/server/auth.js';
 import { assertDatabaseConfigured } from '#lib/server/db/index.js';
 import { isPlaceholderEmail } from '#lib/server/identity.js';
@@ -46,7 +47,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		throw redirect(302, '/onboarding/email');
 	}
 
-	if (path.startsWith('/admin') && !user?.isAdmin) {
+	if (isAdminRequestPath(event.route.id, path) && !user?.isAdmin) {
 		throw redirect(302, '/login');
 	}
 
