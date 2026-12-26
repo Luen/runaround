@@ -80,8 +80,9 @@
 	<p>
 		We use cookies for sign-in and account connections. Your browser may cache site files. Session
 		records and server logs can include your IP address, browser details, request path, and time. We
-		use these to operate and protect the site, investigate errors, and limit repeated requests.
-		Vercel Web Analytics and Speed Insights help us understand page visits and loading performance.
+		use these to operate and protect the site, investigate errors, and limit repeated requests. When
+		enabled, Vercel Web Analytics measures page visits and Speed Insights measures loading
+		performance.
 	</p>
 
 	<h2>Who processes the data</h2>

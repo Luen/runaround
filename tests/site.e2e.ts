@@ -30,11 +30,11 @@ test('race page shows both leaderboards', async ({ page }) => {
 
 test('privacy information is public before sign-in', async ({ page }) => {
 	await page.goto('/login');
-	await expect(page.getByRole('link', { name: 'How we use your data' })).toHaveAttribute(
-		'href',
-		'/privacy'
-	);
+	await page.getByRole('link', { name: 'How we use your data' }).click();
+	await expect(page).toHaveURL(/\/privacy$/);
+	await page.goto('/login');
 	await page.getByRole('link', { name: 'Privacy policy' }).click();
+	await expect(page).toHaveURL(/\/privacy$/);
 	await expect(page.getByRole('heading', { level: 1, name: 'Privacy policy' })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'info@runaround.com.au' })).toHaveAttribute(
 		'href',
