@@ -1,6 +1,9 @@
-import { dev } from '$app/env';
-import { injectAnalytics } from '@vercel/analytics/sveltekit';
-import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
+import { browser, dev } from '$app/env';
+import { inject } from '@vercel/analytics';
+import { injectSpeedInsights } from '@vercel/speed-insights';
 
-injectAnalytics({ mode: dev ? 'development' : 'production' });
-injectSpeedInsights();
+// The SvelteKit wrappers still import $app/stores, removed in Kit 3.
+if (browser) {
+	inject({ mode: dev ? 'development' : 'production', framework: 'sveltekit' });
+	injectSpeedInsights({ framework: 'sveltekit' });
+}

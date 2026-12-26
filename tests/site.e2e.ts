@@ -14,10 +14,16 @@ test('home and races pages render', async ({ page }) => {
 });
 
 test('race page shows both leaderboards', async ({ page }) => {
+	const errors: string[] = [];
+	page.on('pageerror', (error) => errors.push(error.message));
 	await page.goto('/races/30500288');
+	await expect(page.locator('canvas.maplibregl-canvas').first()).toBeVisible();
 	await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Race results' })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Overall' })).toBeVisible();
 	await page.getByRole('button', { name: 'Overall' }).click();
 	await expect(page.getByRole('heading', { name: /overall/i })).toBeVisible();
+	await page.getByRole('button', { name: 'Race results' }).click();
+	await expect(page.getByRole('heading', { name: 'Race window' })).toBeVisible();
+	expect(errors).toEqual([]);
 });
