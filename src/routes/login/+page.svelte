@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { enhance } from '$app/forms';
 	import { authClient } from '#lib/auth-client.js';
 	import Seo from '#lib/components/Seo.svelte';
@@ -30,6 +31,11 @@
 />
 
 <h1 class="text-3xl font-bold">Log in</h1>
+<p class="mt-3 max-w-xl text-sm text-stone-700">
+	Matched runs can appear publicly with your name, date, and time, even for private Strava
+	activities.
+	<a class="underline" href={resolve('/privacy')}>How we use your data</a>
+</p>
 {#if data.magicLinkEnabled}
 	<p class="mt-3 max-w-xl text-stone-700">
 		Join with your email — no password and no Strava account needed. You can upload a GPX or FIT

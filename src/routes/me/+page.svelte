@@ -37,6 +37,12 @@
 	{#if data.hasStrava}New Strava activities are matched automatically.{/if}
 </p>
 
+<p class="mt-3 max-w-xl text-sm text-stone-700">
+	Matched runs can appear publicly with your name, date, and time, even for private Strava
+	activities.
+	<a class="underline" href={resolve('/privacy')}>How we use your data</a>
+</p>
+
 {#if !data.hasStrava}
 	<div class="mt-4 rounded-xl border border-stone-200 bg-white p-4">
 		<p class="text-stone-700">
