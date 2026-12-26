@@ -23,6 +23,7 @@ export const GET: RequestHandler = async () => {
 		'/about/luen-warneke',
 		'/about/sidney-willis',
 		'/contact',
+		'/privacy',
 		'/releases'
 	];
 	const urls = [
