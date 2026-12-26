@@ -100,8 +100,10 @@
 										href={effortHref}
 										target="_blank"
 										rel="noreferrer"
-										title="Open on Strava">{formatDuration(row.timeMs)}</a
+										title="Open on Strava"
 									>
+										{formatDuration(row.timeMs)}
+									</a>
 									<!-- eslint-enable svelte/no-navigation-without-resolve -->
 								{:else}
 									{formatDuration(row.timeMs)}

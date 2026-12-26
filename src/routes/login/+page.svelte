@@ -68,8 +68,8 @@
 					};
 				}}
 			>
-				<label class="block text-sm"
-					>Email
+				<label class="block text-sm">
+					Email
 					<input
 						class="mt-1 w-full rounded-md border px-3 py-2"
 						type="email"
@@ -78,8 +78,8 @@
 						required
 					/>
 				</label>
-				<label class="block text-sm"
-					>Name (new runners, shown on leaderboards)
+				<label class="block text-sm">
+					Name (new runners, shown on leaderboards)
 					<input
 						class="mt-1 w-full rounded-md border px-3 py-2"
 						type="text"
@@ -89,16 +89,18 @@
 				</label>
 				<label class="flex items-start gap-2 text-sm text-stone-700">
 					<input class="mt-1" type="checkbox" name="newsletter" />
-					<span
-						>Email me the monthly RunAround newsletter with upcoming races and recent winners. You
-						can unsubscribe at any time.</span
-					>
+					<span>
+						Email me the monthly RunAround newsletter with upcoming races and recent winners. You
+						can unsubscribe at any time.
+					</span>
 				</label>
 				<button
 					class="rounded-full bg-green-800 px-4 py-2 text-white disabled:opacity-60"
 					type="submit"
-					disabled={emailPending}>{emailPending ? 'Sending…' : 'Email me a link'}</button
+					disabled={emailPending}
 				>
+					{emailPending ? 'Sending…' : 'Email me a link'}
+				</button>
 				{#if form?.emailError}<p class="text-red-700">{form.emailError}</p>{/if}
 			</form>
 		{/if}

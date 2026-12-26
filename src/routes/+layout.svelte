@@ -48,44 +48,57 @@
 				<a
 					href={resolve('/races')}
 					data-sveltekit-preload-code="viewport"
-					class="inline-flex min-h-11 items-center py-2 hover:text-green-800">Races</a
+					class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 				>
+					Races
+				</a>
 				<a
 					href={resolve('/about')}
 					data-sveltekit-preload-code="viewport"
-					class="inline-flex min-h-11 items-center py-2 hover:text-green-800">About</a
+					class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 				>
+					About
+				</a>
 				<a
 					href={resolve('/contact')}
 					data-sveltekit-preload-code="viewport"
-					class="inline-flex min-h-11 items-center py-2 hover:text-green-800">Contact</a
+					class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 				>
+					Contact
+				</a>
 				{#if data.user}
 					<a
 						href={resolve('/me')}
 						data-sveltekit-preload-code="viewport"
-						class="inline-flex min-h-11 items-center py-2 hover:text-green-800">My results</a
+						class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 					>
+						My results
+					</a>
 					{#if data.user.isAdmin}
 						<a
 							href={resolve('/admin/races')}
 							data-sveltekit-preload-code="viewport"
-							class="inline-flex min-h-11 items-center py-2 hover:text-green-800">Admin</a
+							class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 						>
+							Admin
+						</a>
 					{/if}
 					<form method="post" action="/logout">
 						<button
 							type="submit"
-							class="inline-flex min-h-11 items-center py-2 hover:text-green-800">Log out</button
+							class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 						>
+							Log out
+						</button>
 					</form>
 				{:else}
 					<a
 						href={resolve('/login')}
 						data-sveltekit-preload-code="viewport"
 						class="inline-flex min-h-11 items-center rounded-full bg-green-800 px-4 py-2 text-white hover:bg-green-900"
-						>Log in</a
 					>
+						Log in
+					</a>
 				{/if}
 			</nav>
 		</div>
@@ -102,15 +115,15 @@
 				·
 				<a class="underline" href={resolve('/privacy')}>Privacy policy</a>
 				·
-				<a class="underline" data-sveltekit-preload-code="viewport" href={resolve('/releases')}
-					>Release notes (v{data.appVersion})</a
-				>
+				<a class="underline" data-sveltekit-preload-code="viewport" href={resolve('/releases')}>
+					Release notes (v{data.appVersion})
+				</a>
 			</p>
 			<p><i>Townsville, North Queensland, Australia</i></p>
 			<p>
-				Website by <a class="underline" href="https://wanderstories.space/author/luen/"
-					>Luen Warneke</a
-				>
+				Website by <a class="underline" href="https://wanderstories.space/author/luen/">
+					Luen Warneke
+				</a>
 				· Wanderstories &amp; Hungry Runner
 			</p>
 		</div>
