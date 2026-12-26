@@ -40,15 +40,19 @@
 		class="underline"
 		href={resolve('/calendar.ics')}
 		data-sveltekit-reload
-		data-sveltekit-preload-data="off">Apple / Outlook (.ics)</a
+		data-sveltekit-preload-data="off"
 	>
+		Apple / Outlook (.ics)
+	</a>
 	<!-- eslint-disable svelte/no-navigation-without-resolve -- external calendar URLs -->
 	<a
 		class="underline"
 		href={googleCalendarSubscribeUrl(data.origin)}
 		target="_blank"
-		rel="noreferrer">Google Calendar</a
+		rel="noreferrer"
 	>
+		Google Calendar
+	</a>
 	<a class="underline" href={webcalFeedUrl(data.origin)}>Subscribe</a>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 </p>
@@ -59,8 +63,10 @@
 			<a
 				class="text-lg font-semibold text-green-900"
 				data-sveltekit-preload-code="viewport"
-				href={resolve('/races/[id]', { id: race.slug })}>{race.title}</a
+				href={resolve('/races/[id]', { id: race.slug })}
 			>
+				{race.title}
+			</a>
 			<p class="text-sm text-stone-500 capitalize">
 				{race.surface} · {race.status}{#if race.distanceM > 0}
 					· {(race.distanceM / 1000).toFixed(1)} km{/if}

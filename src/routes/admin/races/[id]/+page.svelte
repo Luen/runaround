@@ -39,8 +39,8 @@
 	use:enhance
 >
 	<fieldset class="space-y-3" disabled={!data.editable}>
-		<label class="block text-sm"
-			>Title
+		<label class="block text-sm">
+			Title
 			<input
 				class="mt-1 w-full rounded-md border px-3 py-2"
 				name="title"
@@ -48,14 +48,14 @@
 				required
 			/>
 		</label>
-		<label class="block text-sm"
-			>Description
+		<label class="block text-sm">
+			Description
 			<textarea class="mt-1 w-full rounded-md border px-3 py-2" name="description" required
 				>{data.race.description}</textarea
 			>
 		</label>
-		<label class="block text-sm"
-			>Surface
+		<label class="block text-sm">
+			Surface
 			<select
 				class="mt-1 w-full rounded-md border px-3 py-2"
 				name="surface"
@@ -65,8 +65,8 @@
 				<option value="trail">Trail</option>
 			</select>
 		</label>
-		<label class="block text-sm"
-			>Starts
+		<label class="block text-sm">
+			Starts
 			<input
 				class="mt-1 w-full rounded-md border px-3 py-2"
 				type="datetime-local"
@@ -75,8 +75,8 @@
 				required
 			/>
 		</label>
-		<label class="block text-sm"
-			>Ends
+		<label class="block text-sm">
+			Ends
 			<input
 				class="mt-1 w-full rounded-md border px-3 py-2"
 				type="datetime-local"
@@ -85,22 +85,22 @@
 				required
 			/>
 		</label>
-		<label class="block text-sm"
-			>Hide results until (optional, Brisbane time)
+		<label class="block text-sm">
+			Hide results until (optional, Brisbane time)
 			<input
 				class="mt-1 w-full rounded-md border px-3 py-2"
 				type="datetime-local"
 				name="resultsRevealAt"
 				value={data.race.resultsRevealAt ? toBrisbaneInputValue(data.race.resultsRevealAt) : ''}
 			/>
-			<span class="text-xs text-stone-500"
-				>Times and places stay hidden from everyone except admins until this moment.</span
-			>
+			<span class="text-xs text-stone-500">
+				Times and places stay hidden from everyone except admins until this moment.
+			</span>
 		</label>
 		<fieldset class="grid gap-3 rounded-md border border-stone-200 p-3 sm:grid-cols-3">
 			<legend class="px-1 text-sm font-medium">Team board (optional)</legend>
-			<label class="block text-sm"
-				>Team size
+			<label class="block text-sm">
+				Team size
 				<input
 					class="mt-1 w-full rounded-md border px-3 py-2"
 					type="number"
@@ -111,8 +111,8 @@
 					value={data.race.teamSize ?? ''}
 				/>
 			</label>
-			<label class="block text-sm"
-				>Max separation (m)
+			<label class="block text-sm">
+				Max separation (m)
 				<input
 					class="mt-1 w-full rounded-md border px-3 py-2"
 					type="number"
@@ -121,8 +121,8 @@
 					value={data.race.teamMaxSeparationM}
 				/>
 			</label>
-			<label class="block text-sm"
-				>Max start/finish gap (s)
+			<label class="block text-sm">
+				Max start/finish gap (s)
 				<input
 					class="mt-1 w-full rounded-md border px-3 py-2"
 					type="number"
@@ -132,16 +132,16 @@
 				/>
 			</label>
 		</fieldset>
-		<label class="block text-sm"
-			>Strava segment ID
+		<label class="block text-sm">
+			Strava segment ID
 			<input
 				class="mt-1 w-full rounded-md border px-3 py-2"
 				name="stravaSegmentId"
 				value={data.race.stravaSegmentId ?? ''}
 			/>
 		</label>
-		<label class="block text-sm"
-			>Replace GPX (optional)
+		<label class="block text-sm">
+			Replace GPX (optional)
 			<input
 				class="mt-1 w-full"
 				type="file"
@@ -152,8 +152,10 @@
 		<button
 			class="rounded-full bg-green-800 px-4 py-2 text-white"
 			type="submit"
-			hidden={!data.editable}>Save</button
+			hidden={!data.editable}
 		>
+			Save
+		</button>
 	</fieldset>
 	{#if form?.message}
 		<p class="text-red-700">{form.message}</p>
@@ -176,22 +178,24 @@
 					<span>{formatDuration(up.timeMs)}</span>
 					<span class="text-sm text-stone-500">{formatDateTime(up.startedAt)} · {up.fileName}</span>
 					{#if up.flaggedReason}
-						<span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-900"
-							>Flagged: {up.flaggedReason}</span
-						>
+						<span class="rounded-full bg-amber-100 px-2 py-1 text-xs font-medium text-amber-900">
+							Flagged: {up.flaggedReason}
+						</span>
 						<form method="post" action="?/clearUploadFlag" use:enhance>
 							<input type="hidden" name="attemptId" value={up.id} />
-							<button class="rounded-full border border-amber-300 px-3 py-1 text-sm" type="submit"
-								>Mark reviewed</button
-							>
+							<button class="rounded-full border border-amber-300 px-3 py-1 text-sm" type="submit">
+								Mark reviewed
+							</button>
 						</form>
 					{/if}
 					<form method="post" action="?/removeUpload" use:enhance>
 						<input type="hidden" name="attemptId" value={up.id} />
 						<button
 							class="rounded-full border border-red-300 px-3 py-1 text-sm text-red-700"
-							type="submit">Remove</button
+							type="submit"
 						>
+							Remove
+						</button>
 					</form>
 				</li>
 			{/each}

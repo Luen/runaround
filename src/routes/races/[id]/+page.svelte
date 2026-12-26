@@ -47,8 +47,10 @@
 		href="https://mapterhorn.com/attribution"
 		rel="noopener noreferrer"
 		target="_blank"
-		title="Elevation data for courses without it">(elevation © Mapterhorn)</a
+		title="Elevation data for courses without it"
 	>
+		(elevation © Mapterhorn)
+	</a>
 	· race window {formatDateRange(data.race.startsAt, data.race.endsAt)}
 </p>
 
@@ -57,29 +59,37 @@
 		class="rounded-full bg-green-800 px-4 py-2 text-white"
 		href={resolve('/races/[id]/gpx', { id: data.race.slug })}
 		data-sveltekit-reload
-		data-sveltekit-preload-data="off">Download GPX</a
+		data-sveltekit-preload-data="off"
 	>
+		Download GPX
+	</a>
 	<a
 		class="rounded-full border border-stone-300 px-4 py-2"
 		href={calendarUrl}
 		data-sveltekit-reload
-		data-sveltekit-preload-data="off">Add to calendar (.ics)</a
+		data-sveltekit-preload-data="off"
 	>
+		Add to calendar (.ics)
+	</a>
 	<!-- eslint-disable svelte/no-navigation-without-resolve -- external calendar URL -->
 	<a
 		class="rounded-full border border-stone-300 px-4 py-2"
 		href={googleCalendarEventUrl(data.origin, data.race)}
 		target="_blank"
-		rel="noreferrer">Add to Google Calendar</a
+		rel="noreferrer"
 	>
+		Add to Google Calendar
+	</a>
 	<!-- eslint-enable svelte/no-navigation-without-resolve -->
 	{#if data.race.stravaSegmentId}
 		<a
 			class="rounded-full border border-stone-300 px-4 py-2"
 			href="https://www.strava.com/segments/{data.race.stravaSegmentId}"
 			target="_blank"
-			rel="noreferrer">Strava segment</a
+			rel="noreferrer"
 		>
+			Strava segment
+		</a>
 	{/if}
 </div>
 
@@ -118,19 +128,25 @@
 		<button
 			type="button"
 			class={['rounded-full px-4 py-1.5', tab === 'race' ? 'bg-green-800 text-white' : 'border']}
-			onclick={() => (tab = 'race')}>Race results</button
+			onclick={() => (tab = 'race')}
 		>
+			Race results
+		</button>
 		<button
 			type="button"
 			class={['rounded-full px-4 py-1.5', tab === 'overall' ? 'bg-green-800 text-white' : 'border']}
-			onclick={() => (tab = 'overall')}>Overall</button
+			onclick={() => (tab = 'overall')}
 		>
+			Overall
+		</button>
 		{#if data.race.teamSize}
 			<button
 				type="button"
 				class={['rounded-full px-4 py-1.5', tab === 'teams' ? 'bg-green-800 text-white' : 'border']}
-				onclick={() => (tab = 'teams')}>Teams of {data.race.teamSize}</button
+				onclick={() => (tab = 'teams')}
 			>
+				Teams of {data.race.teamSize}
+			</button>
 		{/if}
 	</div>
 

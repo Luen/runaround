@@ -47,12 +47,16 @@
 		<a
 			href={resolve('/races')}
 			data-sveltekit-preload-code="viewport"
-			class="rounded-full bg-green-800 px-4 py-2 text-white hover:bg-green-900">See races</a
+			class="rounded-full bg-green-800 px-4 py-2 text-white hover:bg-green-900"
 		>
+			See races
+		</a>
 		<a
 			href={resolve('/login')}
-			class="rounded-full border border-stone-300 px-4 py-2 hover:bg-white">Connect Strava</a
+			class="rounded-full border border-stone-300 px-4 py-2 hover:bg-white"
 		>
+			Connect Strava
+		</a>
 	</div>
 </section>
 
@@ -70,8 +74,10 @@
 					<a
 						class="font-medium text-green-900 underline"
 						data-sveltekit-preload-code="viewport"
-						href={resolve('/races/[id]', { id: race.slug })}>{race.title}</a
+						href={resolve('/races/[id]', { id: race.slug })}
 					>
+						{race.title}
+					</a>
 					<span class="text-sm text-stone-500"> · {race.surface}</span>
 				</li>
 			{/each}
