@@ -4,9 +4,10 @@
 # inside each dependency's current major (npm-check-updates `--target semver`).
 # Versions published in the last few days are skipped (`--cooldown`).
 #
-# package.json is the only file this job edits on purpose. pnpm then re-resolves
-# just the specifiers that changed, because CI and the Dockerfile install with
-# --frozen-lockfile.
+# package.json is the only file this job edits by hand. pnpm then re-resolves just
+# the specifiers that changed, because CI and the Dockerfile install with
+# --frozen-lockfile. Prettier then reformats the source, because a minor release
+# of it or its plugins can change the output and fail the lint step.
 #
 # Release policy: only bump / tag / GitHub Release / Docker when a package that
 # reaches the image or Vercel build moved (scripts/nightlyRelease.mjs). A
@@ -119,6 +120,15 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         run: pnpm install --no-frozen-lockfile
 
+      # main already passes `prettier --check`, so any change here comes from the
+      # updated formatter. Committed with the dependency update below.
+      - name: Format with updated Prettier
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          pnpm run format
+          git diff --stat
+
       - name: Lint
         if: steps.changes.outputs.changed == 'true'
         run: pnpm run lint
@@ -154,7 +164,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json pnpm-lock.yaml
+          # Tracked files only: package.json, lockfile and any reformatted source.
+          git add -u
           if [ "${RELEASE}" = "true" ]; then
             MSG="chore(deps): nightly in-major dependency update (v${VERSION})"
           else
