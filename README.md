@@ -35,9 +35,11 @@ The Docker image sets `BODY_SIZE_LIMIT=5M` (adapter-node's default is 512 KB) so
 
 ## Vercel + Cloudflare
 
-Production web runs on **Vercel** (`adapter-vercel` when `VERCEL=1`); Docker still uses `adapter-node`. Kit config (including `kit.env.publicPrefix: 'PUBLIC_'`) lives in `svelte.config.js`.
+Production web runs on **Vercel** (`adapter-vercel` when `VERCEL=1`); Docker still uses `adapter-node`. Kit 3 configuration lives in `vite.config.ts`.
 
-On Vercel Production (and Preview), set **`POSTGRES_URL`** to the Supabase pooled connection string (Supabase/Vercel inject this name by default). Optional: `POSTGRES_URL_NON_POOLING` for direct connections/migrations.
+On Vercel Production (and Preview), set **`POSTGRES_URL`** to the Supabase pooled connection string (Supabase/Vercel inject this name by default). Scope the runaround-staging integration to Preview and supabase-teal-compass to Production. Both use the same unprefixed variable names. Check the Supabase resource link for each scope before deploying. After credential rotation, rebuild from source with current variables. Rolling back to an old deployment can restore expired credentials.
+
+For migrations, use an isolated shell with the verified target's direct `POSTGRES_URL_NON_POOLING` and no `POSTGRES_URL` (the pooled variable takes precedence). Run `pnpm run db:migrate` on staging first, compare `drizzle.__drizzle_migrations` with the journal and SQL hashes, and test a synthetic published race in Preview. Check the course map and switch both leaderboards. Repeat the migration checks on Production before promoting a fresh main build. Keep a separate `BETTER_AUTH_SECRET` in each environment.
 
 Server-only secrets (`BETTER_AUTH_SECRET`, `STRAVA_CLIENT_SECRET`, `STRAVA_VERIFY_TOKEN`, and similar) should be added as **Sensitive** in Vercel → Settings → Environment Variables. Do not prefix them with `PUBLIC_` or `NEXT_PUBLIC_` (Supabase may suggest Next-style public prefixes — ignore those for this app). If Sensitive verification still fails after a deploy that includes `svelte.config.js`, use **Encrypted** instead; it is fine for server-only vars.
 

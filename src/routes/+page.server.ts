@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import { raceListingColumns } from '#lib/server/race-select.js';
 import { db } from '#lib/server/db/index.js';
 import { races } from '#lib/server/db/schema.js';
@@ -20,6 +21,6 @@ export const load: PageServerLoad = async () => {
 		};
 	} catch (err) {
 		console.error(err);
-		return { races: [], pastRaces: [] };
+		error(503, 'Races are temporarily unavailable. Please try again shortly.');
 	}
 };

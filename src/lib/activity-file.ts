@@ -62,18 +62,48 @@ function parsedFromRaw(
 	};
 }
 
+/**
+ * Linear-time scan for `<name>...</name>` after `<tag>` without nested `<` or
+ * quadratic regex backtracking on unclosed or repeated tags.
+ */
+function extractSectionName(xml: string, lower: string, tag: string): string | null {
+	const openTag = `<${tag}>`;
+	const firstOpen = lower.indexOf(openTag);
+	if (firstOpen < 0) return null;
+
+	let searchFrom = firstOpen + openTag.length;
+	while (searchFrom < lower.length) {
+		const nameOpen = lower.indexOf('<name>', searchFrom);
+		if (nameOpen < 0) return null;
+		const valueStart = nameOpen + 6;
+		const nextLt = lower.indexOf('<', valueStart);
+		if (nextLt < 0) return null;
+
+		if (!lower.startsWith('</name>', nextLt)) {
+			searchFrom = nextLt;
+			continue;
+		}
+		if (nextLt - valueStart <= 200) {
+			const trimmed = xml.slice(valueStart, nextLt).trim();
+			if (trimmed) return trimmed;
+		}
+		searchFrom = nextLt + 7;
+	}
+	return null;
+}
+
 export function parseGpxActivity(xml: string, now: Date = new Date()): ParsedActivity {
 	if (!/<gpx[\s>]/i.test(xml)) throw new UploadError('That file is not a GPX file.');
+	const lower = xml.toLowerCase();
 	const name =
-		/<trk>[\s\S]*?<name>([^<]{1,200})<\/name>/i.exec(xml)?.[1]?.trim() ||
-		/<metadata>[\s\S]*?<name>([^<]{1,200})<\/name>/i.exec(xml)?.[1]?.trim() ||
+		extractSectionName(xml, lower, 'trk') ||
+		extractSectionName(xml, lower, 'metadata') ||
 		'Uploaded run';
 
 	const raw: { point: LngLat; ms: number }[] = [];
 	let untimed = 0;
 	// Linear scan: a lazy `<trkpt>...</trkpt>` regex backtracks quadratically on
 	// self-closing or unclosed points, which a 4 MB upload can exploit.
-	const lower = xml.toLowerCase();
 	for (let i = lower.indexOf('<trkpt'); i >= 0;) {
 		const next = lower.indexOf('<trkpt', i + 6);
 		const chunk = xml.slice(i, next < 0 ? xml.length : next);

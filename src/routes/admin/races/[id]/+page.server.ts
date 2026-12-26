@@ -31,7 +31,8 @@ function intField(value: string | undefined, fallback: number | null): number | 
 	return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, locals }) => {
+	if (!locals.user?.isAdmin) error(403, 'Admins only');
 	const [race] = await db.select().from(races).where(eq(races.slug, params.id)).limit(1);
 	if (!race) error(404, 'Race not found');
 	const uploads = await db
@@ -51,7 +52,8 @@ export const load: PageServerLoad = async ({ params }) => {
 };
 
 export const actions: Actions = {
-	removeUpload: async ({ request, params }) => {
+	removeUpload: async ({ request, params, locals }) => {
+		if (!locals.user?.isAdmin) error(403, 'Admins only');
 		const id = String((await request.formData()).get('attemptId') ?? '');
 		const [race] = await db
 			.select({ id: races.id })
@@ -63,7 +65,8 @@ export const actions: Actions = {
 		}
 		return { removed: true };
 	},
-	clearUploadFlag: async ({ request, params }) => {
+	clearUploadFlag: async ({ request, params, locals }) => {
+		if (!locals.user?.isAdmin) error(403, 'Admins only');
 		const id = String((await request.formData()).get('attemptId') ?? '');
 		const [race] = await db
 			.select({ id: races.id })
@@ -77,7 +80,8 @@ export const actions: Actions = {
 			.where(and(eq(attempts.id, id), eq(attempts.raceId, race.id)));
 		return { flagCleared: true };
 	},
-	update: async ({ request, params }) => {
+	update: async ({ request, params, locals }) => {
+		if (!locals.user?.isAdmin) error(403, 'Admins only');
 		const [race] = await db.select().from(races).where(eq(races.slug, params.id)).limit(1);
 		if (!race) error(404, 'Race not found');
 		if (!raceEditable(race)) {

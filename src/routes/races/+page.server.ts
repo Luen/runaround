@@ -1,3 +1,4 @@
+import { error } from '@sveltejs/kit';
 import { filterRaceWindow, rankedLeaderboard } from '#lib/boards.js';
 import { effectiveRaceStatus } from '#lib/matching.js';
 import { canSeeResults } from '#lib/reveal.js';
@@ -71,6 +72,6 @@ export const load: PageServerLoad = async ({ url, locals }) => {
 		};
 	} catch (err) {
 		console.error(err);
-		return { races: [], surface: 'all' as const };
+		error(503, 'Races are temporarily unavailable. Please try again shortly.');
 	}
 };
