@@ -121,8 +121,9 @@
 		We may need to verify your identity. We will investigate, reply by email, and explain any
 		information we need to retain. If you are unhappy with our response, you can contact the <a
 			href="https://www.oaic.gov.au/privacy/privacy-complaints"
-			>Office of the Australian Information Commissioner</a
 		>
+			Office of the Australian Information Commissioner
+		</a>
 		for advice about your options.
 	</p>
 	<p>We will publish changes on this page and update the effective date.</p>

@@ -30,9 +30,9 @@
 		race-result and leaderboard emails for runs you have matched.
 	</p>
 	<form method="post" class="mt-4">
-		<button class="rounded-full bg-green-800 px-4 py-2 text-white" type="submit"
-			>Unsubscribe me</button
-		>
+		<button class="rounded-full bg-green-800 px-4 py-2 text-white" type="submit">
+			Unsubscribe me
+		</button>
 	</form>
 {/if}
 {#if form?.message}

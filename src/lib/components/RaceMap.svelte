@@ -588,8 +588,10 @@
 				href={gpxHref}
 				data-sveltekit-reload
 				data-sveltekit-preload-data="off"
-				download>GPX</a
+				download
 			>
+				GPX
+			</a>
 		{/if}
 		<button
 			type="button"

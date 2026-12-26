@@ -169,14 +169,18 @@
 			type="button"
 			class="rounded-full border px-3 py-1 disabled:opacity-50"
 			onclick={() => editor.undo()}
-			disabled={undoCount === 0 || pending > 0}>Undo</button
+			disabled={undoCount === 0 || pending > 0}
 		>
+			Undo
+		</button>
 		<button
 			type="button"
 			class="rounded-full border px-3 py-1 disabled:opacity-50"
 			onclick={() => editor.clear()}
-			disabled={waypoints.length === 0 || pending > 0}>Clear</button
+			disabled={waypoints.length === 0 || pending > 0}
 		>
+			Clear
+		</button>
 		{#if pending > 0}<span class="text-stone-500">Routing…</span>{/if}
 	</div>
 	<div bind:this={container} class="h-[28rem] w-full overflow-hidden rounded-xl border"></div>
