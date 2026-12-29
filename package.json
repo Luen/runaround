@@ -1,7 +1,7 @@
 {
 	"name": "runaround",
 	"private": true,
-	"version": "2.3.12",
+	"version": "2.3.13",
 	"type": "module",
 	"engines": {
 		"node": "^24"
@@ -65,7 +65,7 @@
 		"better-auth": "1.7.25",
 		"drizzle-orm": "^0.45.4",
 		"maplibre-gl": "^6.23.1",
-		"postgres": "^4.3.0",
+		"postgres": "^4.4.0",
 		"sharp": "^0.35.6",
 		"tsx": "^4.23.16",
 		"zod": "^4.6.7"
