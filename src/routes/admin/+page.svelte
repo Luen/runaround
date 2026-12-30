@@ -15,8 +15,10 @@
 	<h1 class="text-3xl font-bold tracking-tight">Admin</h1>
 	<a
 		href={resolve('/admin/races')}
-		class="rounded-full bg-green-800 px-4 py-2 text-white hover:bg-green-900">Manage races</a
+		class="rounded-full bg-green-800 px-4 py-2 text-white hover:bg-green-900"
 	>
+		Manage races
+	</a>
 </header>
 
 <dl class="mt-6 grid gap-4 sm:grid-cols-2">
