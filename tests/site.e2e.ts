@@ -41,3 +41,18 @@ test('privacy information is public before sign-in', async ({ page }) => {
 		'mailto:info@runaround.com.au'
 	);
 });
+
+test('past races can be hidden and shown again on the homepage', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.locator('canvas.maplibregl-canvas').first()).toBeVisible();
+	const toggle = page.getByRole('checkbox', { name: /show past races/i });
+	const past = page.getByRole('region', { name: 'Past races' });
+	await toggle.uncheck();
+	await expect(past).toHaveCount(0);
+	const course = page.waitForRequest('**/races/30500288/course.json');
+	await toggle.check();
+	await course;
+	await expect(past.locator('a[href="/races/30500288"]')).toBeVisible();
+	await toggle.uncheck();
+	await expect(past).toHaveCount(0);
+});
