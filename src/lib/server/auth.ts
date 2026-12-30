@@ -14,6 +14,7 @@ import { enqueueJob } from './jobs';
 import { sendEmail } from './email';
 import { adminEmails, isPlaceholderEmail } from './identity';
 import { MAGIC_LINK_EXPIRES_S, magicLinkEmail, magicLinkEnabled } from './magic-link';
+import { STRAVA_API_BASE_URL } from './strava';
 import { stravaId } from '#lib/strava-id.js';
 // Empty/unset ORIGIN must not fall back to localhost in production: better-auth's
 // SvelteKit handler only serves /api/auth/* when the request origin matches
@@ -77,7 +78,7 @@ export const auth = betterAuth({
 					getUserInfo: async (tokens) => {
 						const token = tokens.accessToken ?? (tokens as { access_token?: string }).access_token;
 						if (!token) return null;
-						const res = await fetch('https://www.strava.com/api/v3/athlete', {
+						const res = await fetch(`${STRAVA_API_BASE_URL}/athlete`, {
 							headers: { Authorization: `Bearer ${token}` }
 						});
 						if (!res.ok) return null;

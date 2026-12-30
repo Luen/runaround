@@ -2,7 +2,12 @@ import { db } from './db';
 import { account, user } from './db/schema';
 import { and, eq } from 'drizzle-orm';
 
-const STRAVA = 'https://www.strava.com/api/v3';
+/**
+ * Strava REST API base; every API call must use it. Strava plans to move this to
+ * https://v3.api.strava.com in 2027 (date to be confirmed). Do not switch until
+ * they announce it is live. The earlier https://api-v3.strava.com was withdrawn.
+ */
+export const STRAVA_API_BASE_URL = 'https://www.strava.com/api/v3';
 
 export type StravaActivity = {
 	id: number;
@@ -73,7 +78,7 @@ async function refreshIfNeeded(userId: string): Promise<string | null> {
 export async function stravaFetch<T>(userId: string, path: string): Promise<T | null> {
 	const token = await refreshIfNeeded(userId);
 	if (!token) return null;
-	const res = await fetch(`${STRAVA}${path}`, {
+	const res = await fetch(`${STRAVA_API_BASE_URL}${path}`, {
 		headers: { Authorization: `Bearer ${token}` }
 	});
 	if (res.status === 429) {
@@ -96,7 +101,7 @@ export async function stravaFetch<T>(userId: string, path: string): Promise<T | 
 export async function stravaActivityDeleted(userId: string, activityId: string): Promise<boolean> {
 	const token = await refreshIfNeeded(userId);
 	if (!token) return false;
-	const res = await fetch(`${STRAVA}/activities/${encodeURIComponent(activityId)}`, {
+	const res = await fetch(`${STRAVA_API_BASE_URL}/activities/${encodeURIComponent(activityId)}`, {
 		headers: { Authorization: `Bearer ${token}` }
 	});
 	if (res.status === 429) throw new Error('STRAVA_RATE_LIMIT');
