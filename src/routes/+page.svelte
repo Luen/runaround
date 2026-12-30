@@ -60,28 +60,29 @@
 	</div>
 </section>
 
+{#snippet raceList(items: PageData['races'])}
+	<ul class="space-y-2">
+		{#each items as race (race.id)}
+			<li>
+				<a
+					class="font-medium text-green-900 underline"
+					data-sveltekit-preload-code="viewport"
+					href={resolve('/races/[id]', { id: race.slug })}
+				>
+					{race.title}
+				</a>
+				<span class="text-sm text-stone-500"> · {race.surface}</span>
+			</li>
+		{/each}
+	</ul>
+{/snippet}
+
 <section class="mt-10 space-y-4">
 	<h2 class="text-xl font-semibold">Active and upcoming</h2>
 	{#if data.races.length === 0}
-		<p class="text-stone-600">
-			No live races right now. Browse the overall boards on past courses{#if data.pastRaces.length > 0},
-				or show past courses on the map below{/if}.
-		</p>
+		<p class="text-stone-600">No live or upcoming races right now.</p>
 	{:else}
-		<ul class="space-y-2">
-			{#each data.races as race (race.id)}
-				<li>
-					<a
-						class="font-medium text-green-900 underline"
-						data-sveltekit-preload-code="viewport"
-						href={resolve('/races/[id]', { id: race.slug })}
-					>
-						{race.title}
-					</a>
-					<span class="text-sm text-stone-500"> · {race.surface}</span>
-				</li>
-			{/each}
-		</ul>
+		{@render raceList(data.races)}
 	{/if}
 	{#if data.pastRaces.length > 0}
 		<label class="flex items-center gap-2 text-sm text-stone-700">
@@ -93,8 +94,14 @@
 					pastToggle = e.currentTarget.checked;
 				}}
 			/>
-			Show past races on the map
+			Show past races ({data.pastRaces.length})
 		</label>
 	{/if}
 	<RaceMap races={mapRaces} />
+	{#if showPastRaces && data.pastRaces.length}
+		<section aria-labelledby="past-races">
+			<h2 id="past-races" class="mb-3 text-xl font-semibold">Past races</h2>
+			{@render raceList(data.pastRaces)}
+		</section>
+	{/if}
 </section>

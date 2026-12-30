@@ -76,7 +76,7 @@
 					</a>
 					{#if data.user.isAdmin}
 						<a
-							href={resolve('/admin/races')}
+							href={resolve('/admin')}
 							data-sveltekit-preload-code="viewport"
 							class="inline-flex min-h-11 items-center py-2 hover:text-green-800"
 						>
