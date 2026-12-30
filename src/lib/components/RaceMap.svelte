@@ -553,8 +553,9 @@
 		const fo = fetchedById;
 		// Re-run after basemap style.load (styleGeneration bump from applyBasemap).
 		void styleGeneration;
-		// During setStyle, sources are gone until style.load re-adds them.
-		if (!map.isStyleLoaded()) return;
+		// isStyleLoaded() also goes false while setData processes the previous
+		// selection. Only wait for style.load when the source itself is gone.
+		if (!map.getSource(SOURCE_ID)) return;
 		// Fit only when overlay data changed — not on styleGeneration-only retries
 		// (basemap switch must keep the camera; applyBasemap already painted with fitAfter).
 		const dataChanged =
