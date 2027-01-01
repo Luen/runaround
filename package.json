@@ -62,7 +62,7 @@
 	"dependencies": {
 		"@vercel/analytics": "^2.0.1",
 		"@vercel/speed-insights": "^2.1.1",
-		"better-auth": "1.7.25",
+		"better-auth": "1.7.32",
 		"drizzle-orm": "^0.45.4",
 		"maplibre-gl": "^6.23.1",
 		"postgres": "^4.4.0",
